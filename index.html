@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BYX Bot Key System - Secure</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            color: #00ff00;
+            min-height: 100vh;
+            padding: 10px;
+            line-height: 1.4;
+        }
+
+        .terminal {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .terminal-header {
+            background: #1a1a1a;
+            padding: 10px 15px;
+            border-bottom: 1px solid #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .terminal-title {
+            color: #fff;
+            font-size: 14px;
+            font-weight: normal;
+        }
+
+        .terminal-body {
+            padding: 15px;
+            min-height: 500px;
+        }
+
+        .system-info {
+            color: #888;
+            margin-bottom: 20px;
+            font-size: 12px;
+        }
+
+        .chat-container {
+            background: #000;
+            min-height: 300px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .message {
+            margin-bottom: 8px;
+            word-wrap: break-word;
+        }
+
+        .user-message {
+            color: #ffffff;
+        }
+
+        .bot-message {
+            color: #00ff00;
+        }
+
+        .success-message {
+            color: #00ff00;
+        }
+
+        .error-message {
+            color: #ff0000;
+        }
+
+        .warning-message {
+            color: #ffaa00;
+        }
+
+        .input-container {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .prompt-symbol {
+            color: #00ff00;
+            margin-right: 5px;
+        }
+
+        .input-field {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            outline: none;
+            padding: 2px;
+        }
+
+        .input-field::placeholder {
+            color: #666;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 14px;
+            background: #00ff00;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .commands-help {
+            color: #888;
+            margin-bottom: 15px;
+            font-size: 12px;
+        }
+
+        .command-example {
+            color: #ffff00;
+        }
+
+        .url-format {
+            color: #00ccff;
+            font-style: italic;
+        }
+
+        .keys-section {
+            margin-top: 20px;
+            border-top: 1px solid #333;
+            padding-top: 15px;
+        }
+
+        .keys-header {
+            color: #00ff00;
+            margin-bottom: 10px;
+        }
+
+        .key-item {
+            background: #111;
+            border: 1px solid #333;
+            padding: 8px;
+            margin-bottom: 5px;
+            font-size: 12px;
+        }
+
+        .key-value {
+            color: #ffff00;
+            font-weight: bold;
+        }
+
+        .loading {
+            display: none;
+            color: #00ff00;
+        }
+
+        .status-bar {
+            background: #1a1a1a;
+            padding: 5px 15px;
+            border-top: 1px solid #333;
+            font-size: 11px;
+            color: #888;
+        }
+
+        .security-notice {
+            background: #330000;
+            border: 1px solid #ff0000;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 11px;
+            color: #ff6666;
+        }
+
+        .security-title {
+            color: #ff0000;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .offline-badge {
+            background: #ff6600;
+            color: #000;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .secure-badge {
+            background: #00aa00;
+            color: #000;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="terminal">
+        <div class="terminal-header">
+            <div class="terminal-title">byx System - key Bot Key System v4.0 <span class="offline-badge">Online   </span> <span class="secure-badge">SECURE</span></div>
+        </div>
+        
+        <div class="terminal-body">
+            <div class="system-info">
+                Welcome to Byx system!<br>
+                ~ $ hack-bot-keygen v4.0 --secure-mode --anti-cheat<br>
+                Initializing secure key generation system...<br>
+                Anti-cheat protection enabled.<br>
+                Random URL validation active.<br>
+                System ready.
+            </div>
+
+            <div class="commands-help">
+                Available commands:<br>
+                <span class="command-example">/gitkey</span> - Start key generation process<br>
+                <span class="command-example">/keyurl-[URL]</span> - Submit URL (must be random format)<br>
+                <span class="command-example">clear</span> - Clear terminal<br>
+                <span class="command-example">history</span> - Show generated keys history<br>
+                <span class="command-example">used</span> - Show blocked/used URLs count<br>
+                <br>
+                <strong>URL Format Required:</strong><br>
+                <span class="url-format">https://byx.key/user-[RANDOM NUMBERS ONLY]</span>
+            </div>
+
+            <div class="security-notice">
+                <div class="security-title">ANTI-CHEAT PROTECTION ACTIVE</div>
+                <div>- Sequential numbers are BLOCKED (123456, 987654, etc.)</div>
+                <div>- Repeated patterns are BLOCKED (111111, 555444, etc.)</div>
+                <div>- Common examples are BLOCKED</div>
+                <div>- Previously used URLs are BLOCKED (one-time use only)</div>
+                <div>- Only RANDOM numbers are accepted</div>
+                <div>- Minimum 4 digits, maximum 9 digits</div>
+            </div>
+
+            <div class="chat-container" id="chatContainer">
+                <div class="message bot-message">
+                    [SYSTEM] Secure Bot initialized with anti-cheat protection. Type /gitkey to begin
+                </div>
+            </div>
+
+            <div class="loading" id="loading">
+                [PROCESSING] Validating URL and generating secure key...
+            </div>
+
+            <div class="input-container">
+                <span class="prompt-symbol">~ $</span>
+                <input type="text" id="commandInput" class="input-field" placeholder="Enter command..." autocomplete="off">
+                <span class="cursor" id="cursor"></span>
+            </div>
+        </div>
+
+        <div class="keys-section">
+            <div class="keys-header">Generated Keys History (Local Storage):</div>
+            <div id="keysDisplay">
+                <div style="color: #666; font-size: 12px;">No keys generated yet</div>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            Mode: <span style="color: #ff6600;">Offline</span> | Security: <span style="color: #00aa00;">Active</span> | Total Keys: <span id="keyCount">0</span> | Session: Active
+        </div>
+    </div>
+
+    <script>
+        let userId = 'user_' + Math.random().toString(36).substr(2, 9);
+        let userState = null;
+        let generatedKeys = JSON.parse(localStorage.getItem('hackBotKeys') || '[]');
+
+        // Blocked patterns and examples
+        const blockedUrls = [
+            'https://byx.key/user-123456789',
+            'https://byx.key/user-987654321',
+            'https://byx.key/user-555444333',
+            'https://byx.key/user-1',
+            'https://byx.key/user-12345',
+            'https://byx.key/user-54321',
+            'https://byx.key/user-11111',
+            'https://byx.key/user-22222',
+            'https://byx.key/user-33333',
+            'https://byx.key/user-44444',
+            'https://byx.key/user-55555',
+            'https://byx.key/user-66666',
+            'https://byx.key/user-77777',
+            'https://byx.key/user-88888',
+            'https://byx.key/user-99999',
+            'https://byx.key/user-000000',
+            'https://byx.key/user-111111',
+            'https://byx.key/user-222222',
+            'https://byx.key/user-333333',
+            'https://byx.key/user-444444',
+            'https://byx.key/user-555555',
+            'https://byx.key/user-666666',
+            'https://byx.key/user-777777',
+            'https://byx.key/user-888888',
+            'https://byx.key/user-999999'
+        ];
+
+        function addMessage(content, type) {
+            const chatContainer = document.getElementById('chatContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            messageDiv.textContent = content;
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+        }
+
+        function validateURL(url) {
+            // Basic format check
+            const pattern = /^https:\/\/byx\.key\/user-\d{4,9}$/;
+            if (!pattern.test(url)) {
+                return { valid: false, reason: 'Invalid format. Must be https://byx.key/user-[4-9 digits]' };
+            }
+
+            // Check if URL is in blocked list
+            if (blockedUrls.includes(url)) {
+                return { valid: false, reason: 'This URL is blocked. Use random numbers only' };
+            }
+
+            // Check if URL has been used before
+            const usedUrls = JSON.parse(localStorage.getItem('usedUrls') || '[]');
+            if (usedUrls.includes(url)) {
+                return { valid: false, reason: 'This URL has already been used. Each URL can only be used once' };
+            }
+
+            // Extract numbers from URL
+            const numbers = url.match(/user-(\d+)$/)[1];
+
+            // Check for sequential patterns (ascending)
+            if (isSequential(numbers)) {
+                return { valid: false, reason: 'Sequential numbers are not allowed (e.g., 12345, 56789)' };
+            }
+
+            // Check for sequential patterns (descending)
+            if (isSequentialDescending(numbers)) {
+                return { valid: false, reason: 'Sequential numbers are not allowed (e.g., 54321, 98765)' };
+            }
+
+            // Check for repeated patterns
+            if (hasRepeatedPattern(numbers)) {
+                return { valid: false, reason: 'Repeated patterns are not allowed (e.g., 111111, 123123)' };
+            }
+
+            // Check for too many same digits
+            if (hasTooManySameDigits(numbers)) {
+                return { valid: false, reason: 'Too many repeated digits (e.g., 111222, 555444)' };
+            }
+
+            return { valid: true };
+        }
+
+        function isSequential(numbers) {
+            for (let i = 0; i < numbers.length - 2; i++) {
+                let consecutive = 0;
+                for (let j = i; j < numbers.length - 1; j++) {
+                    if (parseInt(numbers[j + 1]) === parseInt(numbers[j]) + 1) {
+                        consecutive++;
+                        if (consecutive >= 2) return true; // 3 or more consecutive numbers
+                    } else {
+                        break;
+                    }
+                }
+            }
+            return false;
+        }
+
+        function isSequentialDescending(numbers) {
+            for (let i = 0; i < numbers.length - 2; i++) {
+                let consecutive = 0;
+                for (let j = i; j < numbers.length - 1; j++) {
+                    if (parseInt(numbers[j + 1]) === parseInt(numbers[j]) - 1) {
+                        consecutive++;
+                        if (consecutive >= 2) return true; // 3 or more consecutive numbers
+                    } else {
+                        break;
+                    }
+                }
+            }
+            return false;
+        }
+
+        function hasRepeatedPattern(numbers) {
+            // Check for patterns like 123123, 456456
+            for (let len = 2; len <= Math.floor(numbers.length / 2); len++) {
+                for (let i = 0; i <= numbers.length - len * 2; i++) {
+                    const pattern = numbers.substr(i, len);
+                    const next = numbers.substr(i + len, len);
+                    if (pattern === next) return true;
+                }
+            }
+            return false;
+        }
+
+        function hasTooManySameDigits(numbers) {
+            const digitCount = {};
+            for (let digit of numbers) {
+                digitCount[digit] = (digitCount[digit] || 0) + 1;
+            }
+            
+            // If any digit appears more than half the length, it's too many
+            const maxAllowed = Math.ceil(numbers.length / 2);
+            for (let count of Object.values(digitCount)) {
+                if (count > maxAllowed) return true;
+            }
+            return false;
+        }
+
+        function generateKey() {
+            const today = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+            return `byxKEYsystem${today}`;
+        }
+
+        function saveKey(url, key) {
+            const keyEntry = {
+                id: Date.now(),
+                user_id: userId,
+                url: url,
+                generated_key: key,
+                created_at: new Date().toLocaleString()
+            };
+            generatedKeys.unshift(keyEntry);
+            localStorage.setItem('hackBotKeys', JSON.stringify(generatedKeys));
+            
+            // Add URL to used URLs list
+            const usedUrls = JSON.parse(localStorage.getItem('usedUrls') || '[]');
+            if (!usedUrls.includes(url)) {
+                usedUrls.push(url);
+                localStorage.setItem('usedUrls', JSON.stringify(usedUrls));
+            }
+            
+            updateKeysDisplay();
+        }
+
+        function updateKeysDisplay() {
+            const keysDisplay = document.getElementById('keysDisplay');
+            const keyCount = document.getElementById('keyCount');
+            
+            if (generatedKeys.length > 0) {
+                keysDisplay.innerHTML = '';
+                generatedKeys.forEach(key => {
+                    const keyDiv = document.createElement('div');
+                    keyDiv.className = 'key-item';
+                    keyDiv.innerHTML = `
+                        User ID: ${key.user_id}<br>
+                        URL: ${key.url}<br>
+                        Generated Key: <span class="key-value">${key.generated_key}</span><br>
+                        Timestamp: ${key.created_at}
+                    `;
+                    keysDisplay.appendChild(keyDiv);
+                });
+                keyCount.textContent = generatedKeys.length;
+            } else {
+                keysDisplay.innerHTML = '<div style="color: #666; font-size: 12px;">No keys generated yet</div>';
+                keyCount.textContent = '0';
+            }
+        }
+
+        function sendCommand() {
+            const input = document.getElementById('commandInput');
+            const command = input.value.trim();
+            
+            if (!command) return;
+
+            addMessage(`~ $ ${command}`, 'user-message');
+            input.value = '';
+
+            // Handle local commands
+            if (command === 'clear') {
+                document.getElementById('chatContainer').innerHTML = '';
+                return;
+            }
+
+            if (command === 'history') {
+                if (generatedKeys.length > 0) {
+                    addMessage(`[HISTORY] Found ${generatedKeys.length} generated keys in local storage`, 'bot-message');
+                } else {
+                    addMessage('[HISTORY] No keys found in local storage', 'bot-message');
+                }
+                return;
+            }
+
+            if (command === 'used') {
+                const usedUrls = JSON.parse(localStorage.getItem('usedUrls') || '[]');
+                if (usedUrls.length > 0) {
+                    addMessage(`[USED URLS] ${usedUrls.length} URLs have been used and are now blocked`, 'bot-message');
+                } else {
+                    addMessage('[USED URLS] No URLs have been used yet', 'bot-message');
+                }
+                return;
+            }
+
+            showLoading(true);
+
+            // Simulate processing delay
+            setTimeout(() => {
+                showLoading(false);
+
+                if (command === '/gitkey') {
+                    userState = 'waiting_for_url';
+                    addMessage('[BOT] Put a special link (must be random numbers)', 'bot-message');
+                } else if (command.startsWith('/keyurl-')) {
+                    if (userState !== 'waiting_for_url') {
+                        addMessage('[ERROR] You must first type the /gitkey command', 'error-message');
+                        return;
+                    }
+
+                    const url = command.replace('/keyurl-', '');
+
+                    // Check if URL contains byx.key
+                    if (!url.includes('byx.key')) {
+                        addMessage('[ERROR] URL must contain byx.key', 'error-message');
+                        return;
+                    }
+
+                    // Validate URL with anti-cheat
+                    const validation = validateURL(url);
+                    if (!validation.valid) {
+                        addMessage(`[BLOCKED] ${validation.reason}`, 'error-message');
+                        addMessage('[WARNING] Anti-cheat protection activated. Use truly random numbers.', 'warning-message');
+                        return;
+                    }
+
+                    // Generate key
+                    const key = generateKey();
+                    saveKey(url, key);
+                    userState = null;
+
+                    addMessage(`[SUCCESS] Random URL accepted! Key generated successfully!\n\nYour key: ${key}\n\nThis key is valid for today only.`, 'success-message');
+                } else {
+                    addMessage('[ERROR] Unknown command. Use /gitkey to start', 'error-message');
+                }
+            }, 800);
+        }
+
+        // Enter key handler
+        document.getElementById('commandInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendCommand();
+            }
+        });
+
+        // Cursor blink effect
+        document.getElementById('commandInput').addEventListener('focus', function() {
+            document.getElementById('cursor').style.display = 'inline-block';
+        });
+
+        document.getElementById('commandInput').addEventListener('blur', function() {
+            document.getElementById('cursor').style.display = 'none';
+        });
+
+        // Initialize
+        window.addEventListener('load', function() {
+            updateKeysDisplay();
+            document.getElementById('commandInput').focus();
+        });
+    </script>
+</body>
+</html>
